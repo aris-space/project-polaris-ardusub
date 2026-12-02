@@ -757,6 +757,20 @@ const AP_Param::GroupInfo ParametersG2::var_info[] = {
     // @Path: ../ArduSub/actuators.cpp
     AP_SUBGROUPINFO(actuators, "ACTUATOR", 23, ParametersG2, Actuators),
 
+    // @Param: SBZ_MAN_PITCH
+    // @DisplayName: Stabilize manual pitch
+    // @Description: When set to 1, STABILIZE bypasses the pitch attitude/rate controller and passes the pilot pitch input straight to the motors (same as MANUAL mode). Roll stays stabilized. When 0, default STABILIZE pitch is used.
+    // @Values: 0:Disabled,1:Enabled
+    // @User: Standard
+    AP_GROUPINFO("SBZ_MAN_PITCH", 24, ParametersG2, sbz_man_pitch, 0),
+
+    // @Param: SBZ_MAN_YAW
+    // @DisplayName: Stabilize manual yaw
+    // @Description: When set to 1, STABILIZE bypasses the yaw attitude/rate controller (no heading hold) and passes the pilot yaw input straight to the motors (same scaling as MANUAL mode / ACRO_YAW_P). When 0, default STABILIZE yaw is used.
+    // @Values: 0:Disabled,1:Enabled
+    // @User: Standard
+    AP_GROUPINFO("SBZ_MAN_YAW", 25, ParametersG2, sbz_man_yaw, 0),
+
     AP_GROUPEND
 };
 

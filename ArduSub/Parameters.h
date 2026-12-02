@@ -395,6 +395,11 @@ public:
 
     Actuators actuators;
 
+    // When non-zero, STABILIZE passes pilot pitch / yaw straight to the motors
+    // (same as MANUAL) instead of running the attitude controller on that axis.
+    AP_Int8 sbz_man_pitch;
+    AP_Int8 sbz_man_yaw;
+
 };
 
 extern const AP_Param::Info        var_info[];

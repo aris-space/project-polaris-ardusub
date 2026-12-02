@@ -152,6 +152,19 @@ void Sub::run_rate_controller()
             motors.set_yaw(channel_yaw->norm_input() * g.acro_yaw_p / ACRO_YAW_P);
             attitude_control.get_rate_yaw_pid().reset_I();
         }
+
+        // STABILIZE with SBZ_MAN_PITCH / SBZ_MAN_YAW: overwrite the rate PID output
+        // on that axis with the pilot input, same as MANUAL mode
+        if (control_mode == Mode::Number::STABILIZE) {
+            if (g2.sbz_man_pitch.get() != 0) {
+                motors.set_pitch(channel_pitch->norm_input());
+                attitude_control.get_rate_pitch_pid().reset_I();
+            }
+            if (g2.sbz_man_yaw.get() != 0) {
+                motors.set_yaw(channel_yaw->norm_input() * g.acro_yaw_p / ACRO_YAW_P);
+                attitude_control.get_rate_yaw_pid().reset_I();
+            }
+        }
     }
 }
 

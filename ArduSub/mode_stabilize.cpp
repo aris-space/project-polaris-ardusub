@@ -31,6 +31,25 @@ void ModeStabilize::run()
     // TODO2: move into mode.h
     sub.get_pilot_desired_lean_angles(channel_roll->get_control_in(), channel_pitch->get_control_in(), target_roll, target_pitch, sub.aparm.angle_max);
 
+    // Manual pitch (SBZ_MAN_PITCH): target the current pitch so the angle controller
+    // adds no pitch correction; the pitch output is replaced by pilot input in
+    // Sub::run_rate_controller()
+    if (g2.sbz_man_pitch.get() != 0) {
+        target_pitch = float(ahrs.pitch_sensor);
+    }
+
+    // Manual yaw (SBZ_MAN_YAW): no heading hold, target the current heading; the yaw
+    // output is replaced by pilot input in Sub::run_rate_controller()
+    if (g2.sbz_man_yaw.get() != 0) {
+        attitude_control->input_euler_angle_roll_pitch_yaw(target_roll, target_pitch, float(ahrs.yaw_sensor), true);
+        sub.last_pilot_heading = ahrs.yaw_sensor;
+        sub.last_pilot_yaw_input_ms = tnow;
+        attitude_control->set_throttle_out(channel_throttle->norm_input(), false, g.throttle_filt);
+        motors.set_forward(channel_forward->norm_input());
+        motors.set_lateral(channel_lateral->norm_input());
+        return;
+    }
+
     // get pilot's desired yaw rate
     float yaw_input = channel_yaw->pwm_to_angle_dz_trim(channel_yaw->get_dead_zone() * sub.gain, channel_yaw->get_radio_trim());
     float target_yaw_rate = sub.get_pilot_desired_yaw_rate(yaw_input);
