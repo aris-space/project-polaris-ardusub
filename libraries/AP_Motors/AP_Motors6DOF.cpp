@@ -178,12 +178,14 @@ void AP_Motors6DOF::setup_motors(motor_frame_class frame_class, motor_frame_type
 
     case SUB_FRAME_CUSTOM: // custon frame added for our specific use case
         _frame_class_string = "CUSTOM";
-        add_motor_raw_6dof(AP_MOTORS_MOT_1, 0, 0, 0, 0, 1.0f, 0, 1);            // forward thruster (x)
-        add_motor_raw_6dof(AP_MOTORS_MOT_2, 0, 0, 0.775, 0, 0, -1.0f, 2); // lateral back thruster (y)
-        add_motor_raw_6dof(AP_MOTORS_MOT_3, 1.0, -0.833, 0, 0.6, 0, 0, 3);   // upwards left thruster (z)
-        add_motor_raw_6dof(AP_MOTORS_MOT_4, -1.0f, -0.833, 0, 0.6, 0, 0, 4);   // upwards right thruster (z)
-        add_motor_raw_6dof(AP_MOTORS_MOT_5, 0, 1.0f, 0, 1.0f, 0, 0, 5);         // upwards front thruster (z)
-        add_motor_raw_6dof(AP_MOTORS_MOT_6, -0, 0, -1.0f, 0, 0, -1.0f, 6);  // lateral front thruster (y)
+        // Roll, pitch, yaw: moment arms about the CoM divided by the largest in each column.
+        // Throttle and lateral: split so that pure heave gives no pitch and pure sway gives no yaw. Columns: roll, pitch, yaw, throttle, forward, lateral
+        add_motor_raw_6dof(AP_MOTORS_MOT_1, 0, 0, 0, 0, 1.0f, 0, 1); // surge
+        add_motor_raw_6dof(AP_MOTORS_MOT_2, 0, 0, 0.906f, 0, 0, -1.0f, 2); // rear lateral
+        add_motor_raw_6dof(AP_MOTORS_MOT_3, 1.0f, -0.983f, 0, 0.509f, 0, 0, 3); // rear left heave
+        add_motor_raw_6dof(AP_MOTORS_MOT_4, -0.994f, -0.984f, 0, 0.508f, 0, 0, 4); // rear right heave
+        add_motor_raw_6dof(AP_MOTORS_MOT_5, 0, 1.0f, 0, 1.0f, 0, 0, 5); // front heave
+        add_motor_raw_6dof(AP_MOTORS_MOT_6, 0, 0, -1.0f, 0, 0, -0.906f, 6); // front lateral
         break;
 
     case SUB_FRAME_SIMPLEROV_3:
