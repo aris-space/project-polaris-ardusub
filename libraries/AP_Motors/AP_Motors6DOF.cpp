@@ -180,11 +180,12 @@ void AP_Motors6DOF::setup_motors(motor_frame_class frame_class, motor_frame_type
         _frame_class_string = "CUSTOM";
         // Roll, pitch, yaw: moment arms about the CoM divided by the largest in each column.
         // Throttle and lateral: split so that pure heave gives no pitch and pure sway gives no yaw. Columns: roll, pitch, yaw, throttle, forward, lateral
+        // Rear heave: the lever arms alone give 0.509 / 0.508, raised to 0.60 because thrust is not linear in PWM and the front thruster overpowered the rear pair
         // Front lateral: the lever arms alone give -0.906, reduced to -0.83 to cancel the yaw measured in sway tests
         add_motor_raw_6dof(AP_MOTORS_MOT_1, 0, 0, 0, 0, 1.0f, 0, 1); // surge
         add_motor_raw_6dof(AP_MOTORS_MOT_2, 0, 0, 0.906f, 0, 0, -1.0f, 2); // rear lateral
-        add_motor_raw_6dof(AP_MOTORS_MOT_3, 1.0f, -0.983f, 0, 0.509f, 0, 0, 3); // rear left heave
-        add_motor_raw_6dof(AP_MOTORS_MOT_4, -0.994f, -0.984f, 0, 0.508f, 0, 0, 4); // rear right heave
+        add_motor_raw_6dof(AP_MOTORS_MOT_3, 1.0f, -0.983f, 0, 0.60f, 0, 0, 3); // rear left heave
+        add_motor_raw_6dof(AP_MOTORS_MOT_4, -0.994f, -0.984f, 0, 0.60f, 0, 0, 4); // rear right heave
         add_motor_raw_6dof(AP_MOTORS_MOT_5, 0, 1.0f, 0, 1.0f, 0, 0, 5); // front heave
         add_motor_raw_6dof(AP_MOTORS_MOT_6, 0, 0, -1.0f, 0, 0, -0.83f, 6); // front lateral
         break;
